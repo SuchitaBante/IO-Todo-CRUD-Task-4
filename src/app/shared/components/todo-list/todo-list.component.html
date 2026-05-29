@@ -1,0 +1,36 @@
+<table class="table table-bordered border-dark mt-3">
+    <thead>
+        <tr>
+            <th>Sr No</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>isCompleted</th>
+            <th>Edit</th>
+            <th>Remove</th>
+        </tr>
+    </thead>
+
+
+    <tbody>
+        <tr *ngFor="let todo of getAlltodos; let i=index">
+            <td>{{i+1}}</td>
+            <td>{{todo.title}}</td>
+            <td>{{todo.description}}</td>
+            <td>{{todo.isCompleted}}</td>
+            <td>
+                <button class="btn btn-sm btn-primary"
+        (click)="onEditTodo(todo)">
+
+  <mat-icon>edit</mat-icon>
+</button>
+
+            </td>
+            <td>
+               <button class="btn btn-sm btn-danger"
+        (click)="onRemoveTodo(todo.id)">
+  <mat-icon> delete </mat-icon>
+</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
